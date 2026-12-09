@@ -17,3 +17,6 @@ test-results/
 .stryker-tmp/
 *.log
 *.tsbuildinfo
+
+.agent/
+.vercel/
