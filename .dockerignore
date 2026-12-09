@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+coverage
+reports
+playwright-report
+test-results
+.stryker-tmp
+.env
+.env*.local
+*.log
