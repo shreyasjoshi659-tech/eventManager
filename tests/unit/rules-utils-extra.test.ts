@@ -51,8 +51,8 @@ describe("deterministic rules extra branches", () => {
     const badOrderPlan: Plan = {
       budget: buildBalancedBudget(BASE_INPUT),
       schedule: [
-        { id: "S1", day: 1, start: "12:00", end: "11:00", title: "Inverted Slot", owner: "Lead", location: "Hall", hasCost: true, budgetId: "B1", taskId: "T1" },
-        { id: "S2", day: 1, start: "08:00", end: "20:00", title: "Out of window & order", owner: "Lead", location: "Hall", hasCost: false, taskId: "T1" },
+        { id: "S1", day: 1, start: "12:00", end: "11:00", title: "Inverted Slot", owner: "Lead", location: "Hall", note: "", hasCost: true, budgetId: "B1", taskId: "T1" },
+        { id: "S2", day: 1, start: "08:00", end: "20:00", title: "Out of window & order", owner: "Lead", location: "Hall", note: "", hasCost: false, taskId: "T1" },
       ],
       checklist: buildBalancedChecklist(BASE_INPUT),
     };
@@ -132,7 +132,7 @@ describe("utils branch coverage (format, prompt, cache, rateLimit, security, sse
     const wa = buildWhatsappSummary({
       input: { ...BASE_INPUT, city: "" },
       plan,
-      review: { verdict: "APPROVED", summary: "Ready to run!", issues: [], risks: [] },
+      review: { verdict: "APPROVED", issues: [], risks: [] },
     });
     expect(wa).toContain("Day 2");
     expect(wa).toContain("City: India");
@@ -162,7 +162,7 @@ describe("utils branch coverage (format, prompt, cache, rateLimit, security, sse
       handoffs: [],
       diffs: [],
       changedIds: [],
-    };
+    } as unknown as Parameters<typeof setCachedPlan>[1];
     setCachedPlan(key, dummy, -10);
     expect(getCachedPlan(key)).toBeNull();
 

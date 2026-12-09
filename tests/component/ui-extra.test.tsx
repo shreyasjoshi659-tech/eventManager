@@ -73,9 +73,10 @@ describe("ResultsView export, quick-refine chips, and CheckedBadge", () => {
         <ResultsView
           input={preset.input}
           plan={plan}
-          review={{ verdict: "NEEDS_REVISION", summary: "Tight", issues: [], risks: [{ risk: "Rain", mitigation: "Tent" }] }}
+          review={{ verdict: "REVISE", issues: [], risks: [{ risk: "Rain", mitigation: "Tent" }] }}
           auditTrail={[
             {
+              id: "A1",
               round: 1,
               severity: "low",
               category: "forgotten_items",
